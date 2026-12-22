@@ -18,7 +18,7 @@ RUN npm run build
 # ============================================================================
 # Stage 2 — Build the Spring Boot fat jar (with the Angular app bundled in)
 # =========================================================================
-FROM maven:3.9-eclipse-temurin-17 AS backend
+FROM maven:3.9-eclipse-temurin-25 AS backend
 WORKDIR /app
 
 # Resolve dependencies first (better layer caching)
@@ -37,7 +37,7 @@ RUN mvn -q -B clean package -DskipTests
 # ============================================================================
 # Stage 3 — Minimal runtime image
 # ============================================================================
-FROM eclipse-temurin:17-jre AS runtime
+FROM eclipse-temurin:25-jre AS runtime
 WORKDIR /app
 
            # Run as a non-root user
