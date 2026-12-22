@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+    color-scheme: dark;
+    --c-white: 255 255 255;
+    --c-black: 0 0 0;
+    --c-slate-200: 214 226 245;
+    --c-slate-300: 186 203 230;
+    --c-slate-400: 140 162 198;
+    --c-slate-500: 96 120 158;
+    --c-ink: 6 14 28;
+    --c-panel: 13 27 51;
+    --c-panel-2: 9 20 40;
+    --c-line: 27 48 84;
+    --chart-track: #16294a;
+    --chart-muted: #7c90b3;
+    --warn-text: #fbbf24;
+    --good-text: #34d399;
+    --bg-glow-1: rgba(30,110,242,0.16);
+    --bg-glow-2: rgba(12,40,96,0.20);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --c-white: 12 24 46;       /* text-white -> dark navy ink on light backgrounds */
+  --c-black: 219 229 245;    /* bg-black/30 fields -> light blue-gray */
+  --c-slate-200: 24 41 71;
+  --c-slate-300: 44 64 99;
+  --c-slate-400: 71 92 128;
+  --c-slate-500: 100 120 150;
+  --c-ink: 240 244 251;
+  --c-panel: 255 255 255;
+  --c-panel2: 244 248 253;
+  --c-line: 214 226 245;
+  --chart-track: #dbe6f5;
+  --chart-muted: #5a6f92;
+  --warn-text: #92400e;
+  --good-text: #065f46;
+  --bg-glow-1: rgba(30, 110, 242, 0.08);
+  --bg-glow-2: rgba(12, 40, 96, 0.06);
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, var(--bg-glow-1), transparent 60%),
+    radial-gradient(900px 500px at 0% 110%, var(--bg-glow-2), transparent 60%),
+    rgb(var(--c-ink));
+  color: rgb(var(--c-white));
+  font-family: Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+* {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+@layer components {
+  .glass {
+    @apply bg-db-panel/70 backdrop-blur-md border border-db-line rounded-2xl;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  }
+
+  .glass-2 {
+    @apply bg-db-panel2/70 backdrop-blur border border-db-line rounded-xl;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-db-line bg-white/5 px-3 py-1 text-xs font-medium text-slate-200;
+  }
+
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold transition
+      border border-db-line bg-white/5 hover:bg-white/10 hover:border-slate-500;
+  }
+
+  .btn-red {
+    @apply inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold transition
+      bg-db-red hover:bg-db-redDark text-white border border-transparent;
+  }
+
+  .label {
+    @apply text-[11px] uppercase tracking-wider text-slate-400;
+  }
+
+  .stat {
+    @apply text-2xl font-bold text-white tabular-nums;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--c-line));
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.text-warn {
+  color: var(--warn-text) !important;
+}
+
+.text-good {
+  color: var(--good-text) !important;
+}

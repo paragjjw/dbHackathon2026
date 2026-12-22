@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: dblens
+
+server:
+  port: ${PORT:8080}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: alpha
+    tags-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+
+# ---- dbLens AI layer ------------------------------------------------------
+# provider = mock (default, fully offline) | vertex (Google Cloud ADC) | gemini (API key)
+# On Cloud Run set AI_PROVIDER=vertex ? authentication is handled by the attached
+# runtime service account via Application Default Credentials (NO API key needed).
+t10:
+  ai:
+    provider: ${AI_PROVIDER:mock}
+    # --- Vertex AI (Application Default Credentials, no API key) ---
+    vertex:
+      project-id: ${GOOGLE_CLOUD_PROJECT:}
+location: ${GOOGLE_CLOUD_LOCATION:asia-south2}
+model: ${VERTEX_MODEL:gemini-2.5-flash}
+# Ground answers with live Google Search results (online search).
+web-search: ${VERTEX_WEB_SEARCH:true}
+# --- Legacy Gemini API-key path (kept for backward compatibility) ---
+gemini:
+  api-key: ${GEMINI_API_KEY:}
+  model: ${GEMINI_MODEL:gemini-2.5-flash}
+  web-search: ${GEMINI_WEB_SEARCH:true}
+
+logging:
+  level:
+    com.hackathon.dbess: INFO

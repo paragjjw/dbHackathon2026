@@ -1,0 +1,23 @@
+# Build outputs
+target/
+**/target/
+frontend/dist/
+frontend/node_modules/
+frontend/.angular/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Git
+.git/
+.github/
+
+# Docs / assets not needed in the image
+*.pptx
+create_ppt.py
+HELP.md
+README.md
+

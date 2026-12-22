@@ -1,0 +1,7 @@
+t10:
+  ai:
+    provider: gemini
+    gemini:
+      api-key: ${GEMINI_API_KEY:}
+      model: ${GEMINI_MODEL:gemini-2.5-flash}
+      web-search: ${GEMINI_WEB_SEARCH:true}

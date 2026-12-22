@@ -1,0 +1,17 @@
+# Everything ignored by .gitignore is ignored here too by default.
+# Keep the Cloud Build upload small and fast.
+
+target/
+**/target/
+frontend/dist/
+frontend/node_modules/
+frontend/.angular/
+
+.git/
+.github/
+.idea/
+.vscode/
+
+*.pptx
+create_ppt.py
+

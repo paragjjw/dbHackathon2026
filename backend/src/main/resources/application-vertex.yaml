@@ -1,0 +1,14 @@
+# Activate with: --spring.profiles.active=vertex
+# Uses Google Cloud Vertex AI with Application Default Credentials (ADC).
+# No API key required:
+#   - local dev: gcloud auth application-default login
+#   - Cloud Run: the attached runtime service account is used automatically
+t10:
+  ai:
+    provider: vertex
+    vertex:
+      project-id: ${GOOGLE_CLOUD_PROJECT:}
+      location: ${GOOGLE_CLOUD_LOCATION:asia-south2}
+      model: ${VERTEX_MODEL:gemini-2.5-flash}
+      web-search: ${VERTEX_WEB_SEARCH:true}
+
